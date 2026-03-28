@@ -311,8 +311,10 @@ function update(dt) {
       if (e.dead) continue;
       e.shootTimer -= dt;
       if (e.shootTimer <= 0) {
-        const p = worldPos(e);
-        enemyBullets.push({ x: p.x, y: p.y + e.h/2, w: 4, h: 10, speed: 185 + level*28 });
+        if (enemyBullets.length < 3) {
+          const p = worldPos(e);
+          enemyBullets.push({ x: p.x, y: p.y + e.h/2, w: 4, h: 10, speed: 185 + level*28 });
+        }
         e.shootTimer = (Math.random()*2 + 0.8) / Math.min(level-1, 3);
       }
     }
