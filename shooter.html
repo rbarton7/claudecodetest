@@ -281,10 +281,29 @@ function update(dt) {
 
   if (!formation) return;
 
-  formation.spiralAngle += formation.spiralSpeed * dt;
-  formation.cx = W/2 + formation.spiralRadius * Math.cos(formation.spiralAngle);
-  formation.cy += formation.descentSpeed * dt;
   formation.rotAngle += formation.rotSpeed * dt;
+  if (formation.mode === 'descend') {
+    formation.spiralAngle += formation.spiralSpeed * dt;
+    formation.cx = W/2 + formation.spiralRadius * Math.cos(formation.spiralAngle);
+    formation.cy += formation.descentSpeed * dt;
+    if (formation.cy >= H * 0.75) {
+      formation.mode = 'random';
+      formation.targetX = 80 + Math.random() * (W - 160);
+      formation.targetY = 60 + Math.random() * (H * 0.75 - 120);
+    }
+  } else {
+    const dx = formation.targetX - formation.cx;
+    const dy = formation.targetY - formation.cy;
+    const dist = Math.sqrt(dx * dx + dy * dy);
+    if (dist < 24) {
+      formation.targetX = 80 + Math.random() * (W - 160);
+      formation.targetY = 60 + Math.random() * (H * 0.75 - 120);
+    } else {
+      const spd = formation.descentSpeed * 1.1;
+      formation.cx += (dx / dist) * spd * dt;
+      formation.cy += (dy / dist) * spd * dt;
+    }
+  }
   formation.pulseT += dt;
 
   if (level >= 2) {
