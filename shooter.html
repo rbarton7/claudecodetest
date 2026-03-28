@@ -62,8 +62,8 @@ function spawnWave() {
     });
   }
   const spiralRadius = 55 + Math.random() * 95;
-  const spiralSpeed  = (1.0 + Math.random() * 1.4) * (Math.random() < 0.5 ? 1 : -1);
-  const descentSpeed = 38 + level * 11;
+  const spiralSpeed  = (1.0 + Math.random() * 1.4) * 0.8 * (Math.random() < 0.5 ? 1 : -1);
+  const descentSpeed = (38 + level * 11) * 0.8;
   const rotSpeed     = (0.5 + Math.random() * 1.0) * (Math.random() < 0.5 ? 1 : -1);
   formation = {
     cx: W / 2 + (Math.random() - 0.5) * 80, cy: 55,
