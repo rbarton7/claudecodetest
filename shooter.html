@@ -69,7 +69,8 @@ function spawnWave() {
     cx: W / 2 + (Math.random() - 0.5) * 80, cy: 55,
     spiralAngle: Math.random() * Math.PI * 2,
     spiralRadius, spiralSpeed, descentSpeed,
-    rotAngle: 0, rotSpeed, enemies: enemyList, pulseT: 0
+    rotAngle: 0, rotSpeed, enemies: enemyList, pulseT: 0,
+    mode: 'descend', targetX: 0, targetY: 0
   };
 }
 
